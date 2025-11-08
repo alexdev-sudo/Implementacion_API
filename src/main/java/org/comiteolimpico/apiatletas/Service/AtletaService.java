@@ -57,28 +57,19 @@ public class AtletaService {
 
 
     }
-
-    // 🔹 nuevo repo
-
     public Entrenamiento agregarEntrenamiento(Long idAtleta, Entrenamiento entrenamiento) {
-        Optional<Atleta> optAtleta = repo.findById(idAtleta);
+        Atleta atleta = repo.findById(idAtleta)
+                .orElseThrow(() -> new RuntimeException("Atleta no encontrado"));
 
-        if (optAtleta.isPresent()) {
-            Atleta atleta = optAtleta.get();
+        entrenamiento.setAtleta(atleta);
+        return entrenamientoRepository.save(entrenamiento);
 
-            // Enlaza el entrenamiento con el atleta
-            entrenamiento.setAtleta(atleta);
 
-            // Guarda el entrenamiento directamente
-            Entrenamiento guardado = entrenamientoRepository.save(entrenamiento);
-
-            // También lo agregamos a la lista del atleta (sin afectar persistencia)
-            atleta.getEntrenamientos().add(guardado);
-
-            return guardado;
-        } else {
-            throw new RuntimeException("Atleta no encontrado con ID: " + idAtleta);
-        }
+    }
+    public List<Entrenamiento> obtenerEntrenamientosPorAtleta(Long idAtleta) {
+        Atleta atleta = repo.findById(idAtleta)
+                .orElseThrow(() -> new RuntimeException("Atleta no encontrado"));
+        return atleta.getEntrenamientos();
     }
 }
 

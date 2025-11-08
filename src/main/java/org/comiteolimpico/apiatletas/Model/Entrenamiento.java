@@ -1,6 +1,7 @@
 package org.comiteolimpico.apiatletas.Model;
 import java.time.LocalDate;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.*;
 
 @Entity
@@ -18,6 +19,7 @@ public class Entrenamiento {
 
     @ManyToOne
     @JoinColumn(name = "atleta_id")
+    @JsonBackReference
     private Atleta atleta;
     public Entrenamiento() {}
     public Entrenamiento(LocalDate fecha, String tipo, double valor, String unidad

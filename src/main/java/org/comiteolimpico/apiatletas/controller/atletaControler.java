@@ -90,7 +90,12 @@ public ResponseEntity<?> estadisticas(@PathVariable Long id){
         Entrenamiento entrenamiento = service.agregarEntrenamiento(id, nuevoEntrenamiento);
         return ResponseEntity.ok(entrenamiento);
     }
-
+    @GetMapping("/{id}/entrenamientos")
+    public ResponseEntity<List<Entrenamiento>> obtenerEntrenamientos(
+            @PathVariable Long id) {
+        List<Entrenamiento> entrenamientos = service.obtenerEntrenamientosPorAtleta(id);
+        return ResponseEntity.ok(entrenamientos);
+    }
 
     }
 

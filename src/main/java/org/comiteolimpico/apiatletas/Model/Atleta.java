@@ -6,6 +6,7 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 
 
@@ -25,7 +26,8 @@ private String Fechaingreso;
 
 
 @OneToMany(mappedBy = "atleta",cascade = CascadeType.ALL,orphanRemoval = true)
-private List<Entrenamiento> entrenamientos = new ArrayList<>();
+@JsonManagedReference
+private List<Entrenamiento> entrenamientos;
 
 // constructores -----------------
     public Atleta() {}

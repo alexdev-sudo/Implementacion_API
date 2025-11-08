@@ -1,0 +1,68 @@
+@startuml
+title Diagrama UML - API de Atletas (Spring Boot)
+
+package "Model" {
+    class Atleta {
+        -id: Long
+        -nombre: String
+        -edad: int
+        -departamento: String
+        -disciplina: String
+        -nacionalidad: String
+        -fechaIngreso: String
+        -entrenamientos: List<Entrenamiento>
+        +getHistorialOrdenado(): List<Entrenamiento>
+        +getCantidadEntrenamientos(): int
+        +agregarEntrenamiento(e: Entrenamiento): void
+    }
+
+    class Entrenamiento {
+        -id: Long
+        -fecha: LocalDate
+        -tipo: String
+        -valor: double
+        -unidad: String
+        -ubicacion: String
+        -pais: String
+        -atleta: Atleta
+    }
+
+    Atleta "1" --> "0..*" Entrenamiento : tiene >
+}
+
+package "Repository" {
+    interface AtletaRepository {
+        +findAll(): List<Atleta>
+        +findById(id: Long): Optional<Atleta>
+        +save(a: Atleta): Atleta
+        +deleteById(id: Long): void
+    }
+}
+
+package "Service" {
+    class AtletaService {
+        -repo: AtletaRepository
+        +listar(): List<Atleta>
+        +guardar(a: Atleta): Atleta
+        +eliminar(id: Long): void
+        +exportarJSON(): String
+        +agregarEntrenamiento(idAtleta: Long, entrenamiento: Entrenamiento): Entrenamiento
+    }
+}
+
+package "Controller" {
+    class AtletaController {
+        -service: AtletaService
+        +listarAtletas(): List<Atleta>
+        +guardarAtleta(a: Atleta): Atleta
+        +eliminarAtleta(id: Long): void
+        +exportarJSON(): String
+        +agregarEntrenamiento(id: Long, e: Entrenamiento): Entrenamiento
+    }
+}
+
+AtletaRepository <|.. JpaRepository
+AtletaService --> AtletaRepository
+AtletaController --> AtletaService
+
+@enduml
